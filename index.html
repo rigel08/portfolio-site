@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Your Name] · Healthcare AI</title>
+  <meta name="description" content="Healthcare-AI portfolio: five projects that test whether medical AI is looking at the patient, or at the care around the patient.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="[Your Name] · Healthcare AI">
+  <meta property="og:description" content="I test whether medical AI is looking at the patient, or at the care around the patient.">
+  <meta property="og:image" content="assets/secondsite.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Set the theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true"></span>[Your Name]
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#methods">Methods</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <p class="eyebrow">Healthcare AI · B.Tech CSE · open to internships</p>
+      <h1 class="hero-title">[Your Name]</h1>
+      <p class="hero-theme">I test whether medical AI is looking at the <em>patient</em>, or at the <em>care around the patient</em>.</p>
+      <p class="hero-sub">Five projects across chest X-ray, colonoscopy, ECG and ICU data. Each one gets a strong headline score, and then I check what the model is really relying on and whether it holds up at another hospital.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See the projects</a>
+        <a class="btn" href="https://github.com/rigel08" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          github.com/rigel08
+        </a>
+      </div>
+
+      <dl class="hero-stats">
+        <div class="stat">
+          <dt>X-ray model, home vs. new hospital</dt>
+          <dd><span class="num">0.991 → 0.682</span> AUC</dd>
+        </div>
+        <div class="stat">
+          <dt>Sepsis model fed only <em>when</em> labs were ordered</dt>
+          <dd><span class="num">0.783</span> AUROC, vs. 0.785 for physiology alone</dd>
+        </div>
+        <div class="stat">
+          <dt>Pneumonia specificity with the image border greyed out</dt>
+          <dd><span class="num">0.93 → 0.11–0.36</span> in all 5 seeds</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section wrap">
+      <header class="section-head">
+        <p class="kicker">01 · Projects</p>
+        <h2>Five projects, one question</h2>
+        <p class="section-lede">Every number below comes from a saved results file in the project's repo. Intervals are 95% bootstrap CIs unless marked otherwise.</p>
+      </header>
+
+      <div class="projects">
+        <!-- L1 -->
+        <article class="project reveal" id="shortcutcheck">
+          <div class="project-text">
+            <div class="project-top">
+              <span class="project-idx">L1</span>
+              <span class="project-domain">Chest X-ray · classification</span>
+            </div>
+            <h3>ShortcutCheck</h3>
+            <p class="hook">A 0.991-AUC child pneumonia detector, stress-tested to find out what it is actually relying on.</p>
+            <div class="metric">
+              <span class="metric-value">0.991</span>
+              <span class="metric-label">test ROC-AUC, mean of 5 seeds (SD 0.002)<br>main model 0.988, 95% CI 0.980–0.996 · <span class="nw">n = 624</span></span>
+            </div>
+            <p class="found"><strong>What I found</strong>Some Grad-CAM maps land on ECG electrode stickers, and greying the image border drops specificity from 0.93 to 0.11–0.36 in every seed. My write-up calls it fragility and a possible shortcut, not a proven one.</p>
+            <ul class="tags" aria-label="Tech">
+              <li>PyTorch</li><li>ResNet18</li><li>Grad-CAM</li><li>Occlusion</li><li>Bootstrap CIs</li><li>Gradio</li>
+            </ul>
+            <a class="repo" href="https://github.com/rigel08/pneumonia-xray-classifier" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="figure" href="assets/shortcutcheck.png" target="_blank" rel="noopener" aria-label="Open the ShortcutCheck figure full size">
+            <img src="assets/shortcutcheck.png" width="1760" height="608" loading="lazy" alt="Left: test AUC across five seeds and four ablations. Right: specificity falls from about 0.93 to 0.11–0.36 in every seed when the image border is greyed out.">
+          </a>
+        </article>
+
+        <!-- L2 -->
+        <article class="project reveal" id="polypshift">
+          <div class="project-text">
+            <div class="project-top">
+              <span class="project-idx">L2</span>
+              <span class="project-domain">Colonoscopy · segmentation</span>
+            </div>
+            <h3>PolypShift</h3>
+            <p class="hook">A U-Net polyp segmenter that scores 0.89 Dice at home, then gets tested unchanged on images it never saw.</p>
+            <div class="metric">
+              <span class="metric-value">0.894</span>
+              <span class="metric-label">Dice on held-out Kvasir-SEG, 95% CI 0.862–0.920<br>falls to 0.649 (0.598–0.699) on ETIS-Larib</span>
+            </div>
+            <p class="found"><strong>What I found</strong>Dice dropped on all three outside datasets (0.649, 0.754, 0.806), and small polyps drive much of the ETIS drop. Two attempted fixes, stronger augmentation and colour transfer, gave no clear gain.</p>
+            <ul class="tags" aria-label="Tech">
+              <li>PyTorch</li><li>U-Net</li><li>ResNet34 encoder</li><li>Albumentations</li><li>ONNX</li><li>Gradio</li>
+            </ul>
+            <a class="repo" href="https://github.com/rigel08/polyp-segmentation" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="figure" href="assets/polypshift.png" target="_blank" rel="noopener" aria-label="Open the PolypShift figure full size">
+            <img src="assets/polypshift.png" width="1852" height="659" loading="lazy" alt="Dice on the home test set and on four outside sets, and Dice by polyp size.">
+          </a>
+        </article>
+
+        <!-- L3 -->
+        <article class="project reveal" id="secondsite">
+          <div class="project-text">
+            <div class="project-top">
+              <span class="project-idx">L3</span>
+              <span class="project-domain">Chest X-ray · safety audit</span>
+            </div>
+            <h3>SecondSite</h3>
+            <p class="hook">A pneumonia model is frozen, moved to a second hospital, and every reason to keep trusting it gets tested.</p>
+            <div class="metric">
+              <span class="metric-value">0.991 → 0.682</span>
+              <span class="metric-label">ROC-AUC, internal vs. external<br>external 95% CI 0.635–0.728 · <span class="nw">n = 624 → 484</span></span>
+            </div>
+            <p class="found"><strong>What I found</strong>Missed pneumonia rose from 6 of 390 to 65 of 242, and calibration error from 0.046 to 0.267. The model's uncertainty barely flagged its own mistakes (error-detection AUROC 0.561), and two pre-registered lung-focused fixes were inconclusive.</p>
+            <ul class="tags" aria-label="Tech">
+              <li>PyTorch</li><li>Deep ensemble</li><li>MC dropout</li><li>OOD detection</li><li>Pre-registration</li><li>FastAPI</li>
+            </ul>
+            <a class="repo" href="https://github.com/rigel08/xray-safety-audit" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="figure" href="assets/secondsite.png" target="_blank" rel="noopener" aria-label="Open the SecondSite figure full size">
+            <img src="assets/secondsite.png" width="1587" height="618" loading="lazy" alt="Same model, same threshold, new hospital: internal versus external performance.">
+          </a>
+        </article>
+
+        <!-- L4 -->
+        <article class="project reveal" id="ecg">
+          <div class="project-text">
+            <div class="project-top">
+              <span class="project-idx">L4</span>
+              <span class="project-domain">ECG · wearables</span>
+              <span class="badge">In progress</span>
+            </div>
+            <h3>ECG: 12 leads to a smartwatch</h3>
+            <p class="hook">How much heart-diagnosis accuracy is left when a 12-lead ECG shrinks to the single lead a smartwatch records?</p>
+            <div class="metric">
+              <span class="metric-value">0.929</span>
+              <span class="metric-label">12-lead macro AUROC on PTB-XL, 95% CI 0.921–0.935<br>published benchmark for this model: 0.93</span>
+            </div>
+            <p class="found"><strong>What I've found so far</strong>With Lead I alone (what a watch measures), test macro AUROC is 0.837–0.839 across 3 seeds; with two leads, 0.896–0.897. <span class="wip">In progress:</span> remaining training runs, external validation on the Georgia dataset, and the final write-up.</p>
+            <ul class="tags" aria-label="Tech">
+              <li>PyTorch</li><li>1D ResNet</li><li>PTB-XL</li><li>Integrated Gradients</li><li>Temperature scaling</li><li>Subgroup analysis</li>
+            </ul>
+            <span class="repo repo-soon">Repo coming soon</span>
+          </div>
+          <a class="figure figure-square" href="assets/ecg.png" target="_blank" rel="noopener" aria-label="Open the ECG figure full size">
+            <img src="assets/ecg.png" width="650" height="598" loading="lazy" alt="ROC curves for the five PTB-XL diagnostic superclasses, 12-lead model.">
+          </a>
+        </article>
+
+        <!-- L5 -->
+        <article class="project reveal" id="worried-doctors">
+          <div class="project-text">
+            <div class="project-top">
+              <span class="project-idx">L5</span>
+              <span class="project-domain">ICU · sepsis early warning</span>
+            </div>
+            <h3>Worried Doctors</h3>
+            <p class="hook">Does a sepsis early-warning model detect sepsis, or detect that the doctors are already worried?</p>
+            <div class="metric">
+              <span class="metric-value">0.838</span>
+              <span class="metric-label">AUROC, 6 h ahead, 95% CI 0.817–0.859<br>frozen at a second hospital: 0.772 (0.760–0.786)</span>
+            </div>
+            <p class="found"><strong>What I found</strong>A model that sees only <em>when</em> things were measured, with no lab or vital values at all, matches a physiology-only model (0.783 vs 0.785). That signal also breaks worst at the new hospital, and simulated routine labs with no new information raised false alerts by 12–16%.</p>
+            <ul class="tags" aria-label="Tech">
+              <li>LightGBM</li><li>PyTorch GRU</li><li>SHAP</li><li>Isotonic calibration</li><li>40,336 ICU stays</li><li>Streamlit</li>
+            </ul>
+            <span class="repo repo-soon">Repo coming soon</span>
+          </div>
+          <a class="figure" href="assets/worried-doctors.png" target="_blank" rel="noopener" aria-label="Open the Worried Doctors figure full size">
+            <img src="assets/worried-doctors.png" width="1940" height="651" loading="lazy" alt="Four model variants compared at both hospitals: is the model predicting sepsis, or predicting worried doctors?">
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SHORTCUTS -->
+    <section id="shortcuts" class="section section-tint">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">02 · Recurring theme</p>
+          <h2>Shortcuts I found</h2>
+          <p class="section-lede">The same pattern kept showing up: a model scores well by picking up traces of the care process, and then it loses that score as soon as the care process changes.</p>
+        </header>
+
+        <div class="shortcuts">
+          <article class="shortcut reveal">
+            <p class="shortcut-where">L1 · L3 · chest X-ray</p>
+            <h3>The ECG-sticker shortcut</h3>
+            <p>Sicker children are more likely to wear monitoring leads, and some pneumonia heatmaps light up the electrode stickers. Greying the border of the image cut specificity to 0.11–0.36 in all 5 seeds (L1) and from 0.940 to 0.120 in the audit (L3).</p>
+            <p class="caveat">Status: a plausible shortcut plus proven fragility. No electrode labels exist, so the link itself is unproven.</p>
+          </article>
+
+          <article class="shortcut reveal">
+            <p class="shortcut-where">L2 · L3 · L5 · three modalities</p>
+            <h3>The hospital-shift drop</h3>
+            <ul class="drops">
+              <li><span>Polyp Dice</span><b>0.894 → 0.649</b></li>
+              <li><span>X-ray AUC</span><b>0.991 → 0.682</b></li>
+              <li><span>Sepsis AUROC</span><b>0.838 → 0.772</b></li>
+            </ul>
+            <p class="caveat">Every model was frozen before the outside test: no retraining, thresholds fixed on home validation data.</p>
+          </article>
+
+          <article class="shortcut reveal">
+            <p class="shortcut-where">L5 · ICU</p>
+            <h3>Worried doctors</h3>
+            <p>In ICU data a lab value exists only because a clinician ordered it. Measurement timing alone predicted sepsis as well as physiology (0.783 vs 0.785), lost the most AUROC at the new hospital (−0.071 vs −0.034), and removing it made the full model slightly <em>better</em> away from home.</p>
+            <p class="caveat">The model is partly a mirror of the care team, and early warning exists for the patients nobody is worried about yet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODS -->
+    <section id="methods" class="section wrap">
+      <header class="section-head">
+        <p class="kicker">03 · How I work</p>
+        <h2>Methods I use</h2>
+      </header>
+      <div class="methods">
+        <div class="method reveal"><h3>External validation</h3><p>The model is frozen and then tested at a second source: other colonoscopy datasets, NIH X-rays, a second ICU hospital.</p></div>
+        <div class="method reveal"><h3>Bootstrap CIs</h3><p>95% intervals on every headline number, patient-level where patients repeat, plus paired bootstrap for model comparisons.</p></div>
+        <div class="method reveal"><h3>Calibration</h3><p>ECE and reliability curves, with temperature or isotonic recalibration fitted on validation data only.</p></div>
+        <div class="method reveal"><h3>Pre-registration</h3><p>Fixes and decision rules are written down before the models are trained, and reported as inconclusive when they are.</p></div>
+        <div class="method reveal"><h3>Shortcut tests</h3><p>Region masking, occlusion, Grad-CAM, Integrated Gradients, SHAP, and feature-set ablations that remove a suspected cue.</p></div>
+        <div class="method reveal"><h3>Seeds &amp; ablations</h3><p>Five seeds for the X-ray models and three for ECG, with one change at a time, so a gain gets compared to seed-to-seed noise.</p></div>
+        <div class="method reveal"><h3>Leak-proof splits</h3><p>Patient-wise and duplicate-aware splits, with unit tests that fail if a patient or a future value leaks.</p></div>
+        <div class="method reveal"><h3>Beyond accuracy</h3><p>Subgroup checks, uncertainty-based referral, alarm burden and lead time, model cards, and a decision log.</p></div>
+      </div>
+    </section>
+
+    <!-- SKILLS + ABOUT -->
+    <section id="about" class="section section-tint">
+      <div class="wrap about-grid">
+        <div>
+          <header class="section-head">
+            <p class="kicker">04 · Toolkit</p>
+            <h2>Skills</h2>
+          </header>
+          <dl class="skills">
+            <div><dt>Languages</dt><dd>Python, Bash</dd></div>
+            <div><dt>Deep learning</dt><dd>PyTorch, torchvision, segmentation-models-pytorch, CNNs, U-Nets, 1D ResNets, GRUs</dd></div>
+            <div><dt>Classical ML</dt><dd>scikit-learn, LightGBM, SHAP</dd></div>
+            <div><dt>Data</dt><dd>pandas, NumPy, SciPy, OpenCV, Albumentations, wfdb, matplotlib</dd></div>
+            <div><dt>Medical data</dt><dd>Chest X-ray (MedMNIST, NIH), colonoscopy (Kvasir-SEG), 12-lead ECG (PTB-XL), ICU time series (PhysioNet 2019)</dd></div>
+            <div><dt>Shipping</dt><dd>Gradio, Streamlit, FastAPI, ONNX, Docker, Hugging Face Spaces, pytest, Jupyter</dd></div>
+          </dl>
+        </div>
+        <div>
+          <header class="section-head">
+            <p class="kicker">05 · About</p>
+            <h2>About me</h2>
+          </header>
+          <div class="about">
+            <p>I'm a final-year B.Tech Computer Science student at <span class="ph">[University]</span>, and I'm looking for internships in healthcare AI.</p>
+            <p>I like the part of a project that comes after the good score: asking what the model learned, where it breaks, and what it would take to trust it with patients. <span class="ph">[One or two sentences about you: what got you into medical AI, what you want to work on next.]</span></p>
+            <ul class="links">
+              <li><a href="https://github.com/rigel08" target="_blank" rel="noopener">GitHub · rigel08</a></li>
+              <li><a href="#" class="ph-link">LinkedIn · [add link]</a></li>
+              <li><a href="#" class="ph-link">Résumé PDF · [add link]</a></li>
+              <li><span class="ph">Contact · [add email]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> [Your Name]. Research and learning projects, none of them medical devices or for clinical use.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
