@@ -2,8 +2,7 @@
 
 Each number shown in `index.html` traces to a results file or README in one of the five project
 folders under `~/Projects/`. Paths below are relative to that folder. Rounding follows the source.
-Check this file again whenever a project's results change, especially Level 4 (ECG), which was
-still training when the site was built (2026-12-01).
+Check this file again whenever a project's results change.
 
 ## Hero stats
 
@@ -42,18 +41,21 @@ still training when the site was built (2026-12-01).
 | Error-detection AUROC 0.561 (0.824 at home) | `README.md` results table; `results/uncertainty.json` |
 | Border greying: home specificity 0.940 → 0.120 | `README.md` results table (Fragility row) |
 
-## L4 · ECG (`ecg-wearable-diagnosis`), IN PROGRESS
+## L4 · Twelve to One (`ecg-wearable-diagnosis`), final
 
-Read on 2026-12-01 from files that were still being written by the training queue.
+Read on 2026-12-02 after training finished. "Lead I" means the hospital machine's Lead I, not a real watch recording.
 
 | Number on site | Source |
 |---|---|
-| 12-lead macro AUROC 0.929, 95% CI 0.921–0.935 | `results/main_results.json` (`main.test.macro` = 0.92853, `macro_ci` = [0.92133, 0.93522]); `results/TABLES.md` |
-| Published benchmark 0.93 | `results/TABLES.md` (Core results, "Published" column) |
-| Lead I only: 0.837–0.839 across 3 seeds | `results/runs/resnet1d_wang_L1-leadI_s{0,1,2}.json` (`test_macro_auc` 0.8387, 0.8373, 0.8393); `results/train_log.txt` DONE lines |
-| Two leads: 0.896–0.897 across 3 seeds | `results/runs/resnet1d_wang_L2_s{0,1,2}.json` (`test_macro_auc` 0.8971, 0.8967, 0.8962); `results/train_log.txt` |
-| 3 seeds (ECG) in the Methods section | the same run files (12-lead, Lead I and two-lead each have seeds 0–2) |
-| Figure `assets/ecg.png` | copy of `results/figures/roc_main.png` |
+| 12-lead macro AUROC 0.930, 95% CI 0.923–0.936 (3-seed ensemble) | `results/main_results.json` (`main.test.macro` = 0.92983, `macro_ci` = [0.92278, 0.93629], members s0–s2); `results/lead_ablation.json` (`configs.12.dedicated`); `README.md` |
+| Published benchmark 0.930 | `README.md` (Strodthoff et al. 2021, resnet1d_wang) |
+| n = 2158 test ECGs | `README.md`; `results/lead_ablation.json` (`n_test`) |
+| 3 leads 0.918, 2 leads 0.898, Lead I 0.839 (models trained for those leads) | `results/lead_ablation.json` (`configs.{3,2,1-leadI}.dedicated.macro` = 0.918, 0.898, 0.839); `README.md` headline table |
+| Hospital model handed a watch recording: 0.571 | `results/lead_ablation.json` (`configs.1-leadI.zero_out.macro`); `README.md` |
+| Georgia (USA) external: 0.852 | `results/external_georgia.json` (`main_12lead.macro` = 0.8524; 4 classes, MI not evaluable); `README.md` |
+| Inferior MI 0.940 → 0.756 (12 leads vs Lead I) | `results/TABLES.md` (condition table, inferior MI row); `README.md` |
+| 3 seeds (ECG) in the Methods section | `README.md` (3 seeds for 12 leads, 2 leads and Lead I) |
+| Figure `assets/ecg.png` | copy of `results/figures/watch_conditions.png` |
 
 ## L5 · Worried Doctors (`sepsis-early-warning`)
 

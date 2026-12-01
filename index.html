@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Your Name] · Healthcare AI</title>
+  <title>Srihith Rao Eravelli · Healthcare AI</title>
   <meta name="description" content="Healthcare-AI portfolio: five projects that test whether medical AI is looking at the patient, or at the care around the patient.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="[Your Name] · Healthcare AI">
+  <meta property="og:title" content="Srihith Rao Eravelli · Healthcare AI">
   <meta property="og:description" content="I test whether medical AI is looking at the patient, or at the care around the patient.">
   <meta property="og:image" content="assets/secondsite.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="Back to top">
-        <span class="brand-mark" aria-hidden="true"></span>[Your Name]
+        <span class="brand-mark" aria-hidden="true"></span>Srihith Rao Eravelli
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#projects">Projects</a>
@@ -46,7 +46,7 @@
     <!-- HERO -->
     <section class="hero wrap">
       <p class="eyebrow">Healthcare AI · B.Tech CSE · open to internships</p>
-      <h1 class="hero-title">[Your Name]</h1>
+      <h1 class="hero-title">Srihith Rao Eravelli</h1>
       <p class="hero-theme">I test whether medical AI is looking at the <em>patient</em>, or at the <em>care around the patient</em>.</p>
       <p class="hero-sub">Five projects across chest X-ray, colonoscopy, ECG and ICU data. Each one gets a strong headline score, and then I check what the model is really relying on and whether it holds up at another hospital.</p>
       <div class="hero-actions">
@@ -160,22 +160,21 @@
             <div class="project-top">
               <span class="project-idx">L4</span>
               <span class="project-domain">ECG · wearables</span>
-              <span class="badge">In progress</span>
             </div>
-            <h3>ECG: 12 leads to a smartwatch</h3>
-            <p class="hook">How much heart-diagnosis accuracy is left when a 12-lead ECG shrinks to the single lead a smartwatch records?</p>
+            <h3>Twelve to One</h3>
+            <p class="hook">How much of a hospital ECG survives when 12 leads shrink to the single lead a smartwatch records?</p>
             <div class="metric">
-              <span class="metric-value">0.929</span>
-              <span class="metric-label">12-lead macro AUROC on PTB-XL, 95% CI 0.921–0.935<br>published benchmark for this model: 0.93</span>
+              <span class="metric-value">0.930 → 0.839</span>
+              <span class="metric-label">macro AUROC, 12 leads vs. Lead I only (PTB-XL, n = 2158)<br>12-lead 95% CI 0.923–0.936, matching the published benchmark (0.930)</span>
             </div>
-            <p class="found"><strong>What I've found so far</strong>With Lead I alone (what a watch measures), test macro AUROC is 0.837–0.839 across 3 seeds; with two leads, 0.896–0.897. <span class="wip">In progress:</span> remaining training runs, external validation on the Georgia dataset, and the final write-up.</p>
+            <p class="found"><strong>What I found</strong>Accuracy steps down with each lead removed (3 leads 0.918, 2 leads 0.898, Lead I 0.839), and location-dependent diagnoses suffer most: inferior MI falls from 0.940 to 0.756. A hospital model simply handed a watch recording collapses to 0.571, and on ECGs from another country (Georgia, USA) the 12-lead model scores 0.852.</p>
             <ul class="tags" aria-label="Tech">
-              <li>PyTorch</li><li>1D ResNet</li><li>PTB-XL</li><li>Integrated Gradients</li><li>Temperature scaling</li><li>Subgroup analysis</li>
+              <li>PyTorch</li><li>1D ResNet</li><li>PTB-XL</li><li>Lead ablation</li><li>Temperature scaling</li><li>Gradio</li>
             </ul>
-            <span class="repo repo-soon">Repo coming soon</span>
+            <a class="repo" href="https://github.com/rigel08/ecg-wearable-diagnosis" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
           </div>
-          <a class="figure figure-square" href="assets/ecg.png" target="_blank" rel="noopener" aria-label="Open the ECG figure full size">
-            <img src="assets/ecg.png" width="650" height="598" loading="lazy" alt="ROC curves for the five PTB-XL diagnostic superclasses, 12-lead model.">
+          <a class="figure figure-square" href="assets/ecg.png" target="_blank" rel="noopener" aria-label="Open the Twelve to One figure full size">
+            <img src="assets/ecg.png" width="1105" height="977" loading="lazy" alt="Which diagnoses survive the move from a 12-lead ECG to a smartwatch's Lead I.">
           </a>
         </article>
 
@@ -196,7 +195,10 @@
             <ul class="tags" aria-label="Tech">
               <li>LightGBM</li><li>PyTorch GRU</li><li>SHAP</li><li>Isotonic calibration</li><li>40,336 ICU stays</li><li>Streamlit</li>
             </ul>
-            <span class="repo repo-soon">Repo coming soon</span>
+            <div class="repo-links">
+              <a class="repo" href="https://github.com/rigel08/sepsis-early-warning" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
+              <a class="repo" href="https://github.com/rigel08/sepsis-early-warning/blob/main/paper/worried_doctors.pdf" target="_blank" rel="noopener">Paper (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <a class="figure" href="assets/worried-doctors.png" target="_blank" rel="noopener" aria-label="Open the Worried Doctors figure full size">
             <img src="assets/worried-doctors.png" width="1940" height="651" loading="lazy" alt="Four model variants compared at both hospitals: is the model predicting sepsis, or predicting worried doctors?">
@@ -300,7 +302,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> [Your Name]. Research and learning projects, none of them medical devices or for clinical use.</p>
+      <p>© <span id="year">2026</span> Srihith Rao Eravelli. Research and learning projects, none of them medical devices or for clinical use.</p>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>

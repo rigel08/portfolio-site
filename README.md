@@ -26,13 +26,12 @@ Then open <http://localhost:8000>.
 
 Search `index.html` for `[` to find them:
 
-- `[Your Name]`: title, header, hero, footer
 - `[University]` and the one or two sentences about you in the About section
 - LinkedIn, résumé PDF and contact links (they point to `#` for now)
 
-When Level 4 (ECG) finishes training, update its card: remove the "In progress" badge, swap in the
-final numbers, and update `NUMBERS.md`. When the ECG and sepsis repos are public, replace each
-"Repo coming soon" span with a link like the other three cards.
+All five repo links point to public repositories. The sepsis card's "Paper (PDF)" link points to
+`paper/worried_doctors.pdf` on the `main` branch of `rigel08/sepsis-early-warning`, so it works
+once that file is pushed.
 
 ## Deploy to GitHub Pages
 

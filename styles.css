@@ -280,3 +280,4 @@ em { font-style: italic; }
 }
 .figure:hover::after, .figure:focus-visible::after { opacity: 1; }
 @media (hover: none) { .figure::after { content: "Tap to enlarge"; opacity: 1; position: static; display: block; text-align: center; margin-top: 6px; border: 0; background: none; color: #737885; font-weight: 500; } }
+.repo-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
