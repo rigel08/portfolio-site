@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShortcutCheck · live pneumonia X-ray demo</title>
+  <meta name="description" content="Live in-browser demo: a ResNet18 pneumonia classifier, and a one-click test of whether it relies on the image border. Runs on your device.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js" integrity="sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqPqXI/lot8" crossorigin="anonymous"></script>
+  <script src="../common.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <div data-banner></div>
+    <div class="demo-head">
+      <span class="eyebrow">L1 · Live demo · Chest X-ray</span>
+      <h1>ShortcutCheck: is it reading the lungs, or the border?</h1>
+      <p class="lede">A ResNet18 trained on paediatric chest X-rays (PneumoniaMNIST) reaches ROC-AUC 0.991. Grey out the outer border, where electrode stickers, wires and labels sit, and its specificity falls from about 0.93 to 0.11–0.36 in all five seeds. Try the test on one image at a time.</p>
+    </div>
+
+    <div class="demo-grid">
+      <section class="panel" aria-label="Controls and results">
+        <h2>Input</h2>
+        <div class="field">
+          <label for="example">Example (PneumoniaMNIST test set)</label>
+          <select id="example"></select>
+        </div>
+        <div class="field">
+          <label for="file">…or upload a frontal chest X-ray</label>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <h2>Shortcut test</h2>
+        <div class="seg" role="radiogroup" aria-label="Masking">
+          <label><input type="radio" name="mask" value="none" checked> Original image</label>
+          <label><input type="radio" name="mask" value="border"> Grey out the border (32 px each side, 49% of the image)</label>
+          <label><input type="radio" name="mask" value="centre"> Control: grey out the centre (same area)</label>
+        </div>
+        <div id="load"><div class="status">Loading…</div><div class="bar-track"><div class="bar-fill"></div></div></div>
+
+        <h2>Model output</h2>
+        <div class="verdict" id="verdict">Waiting for the model…</div>
+        <table class="kv" id="table" aria-live="polite"></table>
+        <p class="note">The score is not a calibrated probability. The flag threshold (<span id="thr"></span>) was chosen on validation data to keep sensitivity at 95% or more, so expect false alarms. "Grey" is 0 after normalisation, the ImageNet mean colour, exactly as in the project's masking experiment.</p>
+      </section>
+
+      <section class="panel" aria-label="Images">
+        <h2>What the model sees</h2>
+        <div class="pair">
+          <figure><div class="canvas-wrap"><canvas id="seen" width="224" height="224" role="img" aria-label="Model input"></canvas></div><figcaption>Input at 224 × 224, with any greyed region</figcaption></figure>
+          <figure><div class="canvas-wrap"><canvas id="cam" width="224" height="224" role="img" aria-label="Grad-CAM heatmap"></canvas></div><figcaption>Grad-CAM for the pneumonia score (computed in your browser)</figcaption></figure>
+        </div>
+        <p class="note">Grad-CAM is coarse (a 7 × 7 grid upsampled) and is a hint, not proof. On a few confident cases it lights up electrode stickers, but averaged over the test set the heat mostly sits on the central lungs, and greying the <em>centre</em> also hurts some seeds. So the shortcut is a suspicion; what is established is that the model is fragile to what happens around the lungs.</p>
+        <p class="note">Trained on children aged 1–5 from one hospital; never tested elsewhere. It will give an answer for any picture, including ones that are not X-rays. Example file names say what the model gets right and wrong on them.</p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

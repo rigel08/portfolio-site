@@ -1,0 +1,110 @@
+{
+ "internal_pneu_13": {
+  "prob": 0.999996084577635,
+  "calibrated": 0.9999994266057136,
+  "entropy": 5.2664722869459924e-05,
+  "shift": 974.8612956551412,
+  "flag": true,
+  "refer": false,
+  "outside_share": 0.6154391765594482
+ },
+ "internal_pneu_120": {
+  "prob": 0.999993687448482,
+  "calibrated": 0.9999990048551514,
+  "entropy": 8.189252534531081e-05,
+  "shift": 649.7074250715924,
+  "flag": true,
+  "refer": false,
+  "outside_share": 0.6618149876594543
+ },
+ "internal_pneu_534": {
+  "prob": 0.9576897529937046,
+  "calibrated": 0.9734244444765068,
+  "entropy": 0.17521798807797764,
+  "shift": 447.90771504159324,
+  "flag": true,
+  "refer": false,
+  "outside_share": 0.49853527545928955
+ },
+ "internal_neg_52": {
+  "prob": 3.0428183251201777e-05,
+  "calibrated": 6.114545780389506e-06,
+  "entropy": 0.000346885125575233,
+  "shift": 524.3431956728999,
+  "flag": false,
+  "refer": false,
+  "outside_share": null
+ },
+ "internal_neg_220": {
+  "prob": 0.00016708060686247087,
+  "calibrated": 4.367102882743606e-05,
+  "entropy": 0.0016201723978501578,
+  "shift": 471.75465326055735,
+  "flag": false,
+  "refer": false,
+  "outside_share": null
+ },
+ "internal_neg_278": {
+  "prob": 0.08508042010420867,
+  "calibrated": 0.06055510107928526,
+  "entropy": 0.29100546099457375,
+  "shift": 767.2519744661624,
+  "flag": false,
+  "refer": true,
+  "outside_share": 0.6730669736862183
+ },
+ "external_pneu_329": {
+  "prob": 0.814895201180783,
+  "calibrated": 0.8469438006219788,
+  "entropy": 0.4790465017084221,
+  "shift": 1818.8245889788254,
+  "flag": false,
+  "refer": true,
+  "outside_share": 0.6896328926086426
+ },
+ "external_pneu_372": {
+  "prob": 0.9992453177938131,
+  "calibrated": 0.9997509551194947,
+  "entropy": 0.0061799691055288725,
+  "shift": 884.7255850822888,
+  "flag": true,
+  "refer": false,
+  "outside_share": 0.2732201814651489
+ },
+ "external_pneu_387": {
+  "prob": 0.7384613858526631,
+  "calibrated": 0.7681949548195975,
+  "entropy": 0.5746601148781005,
+  "shift": 2542.129747921947,
+  "flag": false,
+  "refer": true,
+  "outside_share": 0.667832612991333
+ },
+ "external_neg_89": {
+  "prob": 0.9912161034181952,
+  "calibrated": 0.9957442939857679,
+  "entropy": 0.05033550715269515,
+  "shift": 1458.1295571315657,
+  "flag": true,
+  "refer": true,
+  "outside_share": 0.7269772887229919
+ },
+ "external_neg_320": {
+  "prob": 0.7539288121032254,
+  "calibrated": 0.7845601917857776,
+  "entropy": 0.5579775967797678,
+  "shift": 1535.0783073679852,
+  "flag": false,
+  "refer": true,
+  "outside_share": 0.6806622743606567
+ },
+ "external_neg_416": {
+  "prob": 0.35320846181385235,
+  "calibrated": 0.33218680752818386,
+  "entropy": 0.6494102096916683,
+  "shift": 986.5723174308748,
+  "flag": false,
+  "refer": true,
+  "outside_share": 0.610175609588623
+ }
+}

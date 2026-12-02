@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worried Doctors · sepsis early-warning replay</title>
+  <meta name="description" content="Interactive replay of a LightGBM sepsis early-warning model on held-out ICU stays, hour by hour, with SHAP drivers.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script src="../common.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <div data-banner></div>
+    <div class="demo-head">
+      <span class="eyebrow">L5 · Interactive replay · ICU sepsis</span>
+      <h1>Worried Doctors: replay an ICU stay hour by hour</h1>
+      <p class="lede">Does a sepsis early-warning model detect sepsis, or detect that the care team is already worried? Step through 40 held-out ICU stays from two hospitals and watch the 6-hour-ahead risk, the alarm, and how much of each hour's explanation comes from <em>what was ordered and when</em> rather than from the measured values.</p>
+      <p class="note"><span class="kind replay">Replay, not live inference</span> The risk scores and SHAP drivers were computed in Python by the project's LightGBM model and saved with the repo (<span class="mono">demo/samples.parquet</span>). The model needs about a hundred engineered features per hour that are not shipped, so this page replays its outputs instead of re-running it. The threshold slider is a what-if on those saved scores.</p>
+    </div>
+
+    <div class="demo-grid">
+      <section class="panel" aria-label="Controls">
+        <h2>Choose a stay</h2>
+        <div class="field">
+          <span class="lbl" id="site-lbl">Hospital</span>
+          <div class="seg" role="radiogroup" aria-labelledby="site-lbl">
+            <label><input type="radio" name="site" value="A" checked> Hospital A (internal test)</label>
+            <label><input type="radio" name="site" value="B"> Hospital B (external, frozen model)</label>
+          </div>
+        </div>
+        <div class="field"><label for="kind">Case type</label><select id="kind"></select></div>
+        <div class="field"><label for="stay">ICU stay</label><select id="stay"></select></div>
+        <div class="field">
+          <label for="hour">ICU hour: <span id="hour-val" class="mono"></span></label>
+          <input type="range" id="hour" min="0" max="10" step="1" value="0">
+          <div class="btn-row"><button class="btn small" id="play" type="button">▶ Play</button><button class="btn small" id="onset-btn" type="button">Jump to onset</button></div>
+        </div>
+        <div class="field">
+          <label for="thr">Alarm threshold: <span id="thr-val" class="mono"></span></label>
+          <input type="range" id="thr" min="0.02" max="0.6" step="any">
+          <button class="btn small" id="thr-reset" type="button">Reset to frozen 0.117</button>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <table class="kv" id="table" aria-live="polite"></table>
+      </section>
+
+      <section class="panel" aria-label="Charts">
+        <h2>Risk over time</h2>
+        <div class="canvas-wrap"><canvas id="risk" width="1000" height="420" role="img" aria-label="Risk score and labs drawn per hour"></canvas></div>
+        <p class="cap">Blue: risk score. Grey dashed: alarm threshold. Red: sepsis onset (solid) and 6 h before it (dotted), where the training label turns on. Orange bars: labs drawn each hour, a proxy for how worried the care team is.</p>
+        <h2>Top drivers at this hour (SHAP)</h2>
+        <div style="overflow-x:auto"><table class="kv" id="drivers"></table></div>
+        <p class="note" id="share"></p>
+        <h2>Vitals (raw, as recorded)</h2>
+        <div class="canvas-wrap"><canvas id="vitals" width="1000" height="300" role="img" aria-label="Heart rate, MAP, respiratory rate, temperature"></canvas></div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

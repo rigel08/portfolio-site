@@ -281,3 +281,15 @@ em { font-style: italic; }
 .figure:hover::after, .figure:focus-visible::after { opacity: 1; }
 @media (hover: none) { .figure::after { content: "Tap to enlarge"; opacity: 1; position: static; display: block; text-align: center; margin-top: 6px; border: 0; background: none; color: #737885; font-weight: 500; } }
 .repo-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+/* "Try it live" links to the in-browser demos */
+.repo-links .try-live, .try-live {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; padding: 7px 14px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 650; font-size: 14.5px; text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+:root[data-theme="dark"] .try-live { color: #0d1014; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .try-live { color: #0d1014; } }
+.try-live:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.try-live .try-note { font-weight: 500; opacity: .85; }
+.repo-links { align-items: center; }

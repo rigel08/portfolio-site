@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live demos · Srihith Rao Eravelli · Healthcare AI</title>
+  <meta name="description" content="Five healthcare-AI research demos that run in your browser: ECG, colonoscopy, chest X-ray and ICU sepsis. Nothing is uploaded.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="common.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <div data-banner></div>
+    <div class="demo-head">
+      <span class="eyebrow">Live demos</span>
+      <h1>Try the models, on your own device</h1>
+      <p class="lede">Four of these run the actual trained networks inside your browser with ONNX Runtime Web, so an X-ray, colonoscopy image or ECG you try never leaves your computer. The fifth replays saved outputs, and says so. Each demo's browser outputs were checked against Python; see <a href="https://github.com/rigel08/portfolio-site/blob/main/demos/VERIFY.md">VERIFY.md</a>.</p>
+    </div>
+
+    <div class="demo-cards">
+      <a class="demo-card" href="pneumonia/">
+        <span class="kind">Runs in your browser · 22 MB</span>
+        <h2>ShortcutCheck</h2>
+        <p>Paediatric chest X-ray pneumonia classifier with Grad-CAM, and a one-click test: grey out the image border and watch the decision change.</p>
+        <span class="meta">ResNet18 · PneumoniaMNIST</span>
+        <span class="go">Open demo →</span>
+      </a>
+      <a class="demo-card" href="polyp/">
+        <span class="kind">Runs in your browser · 49 MB</span>
+        <h2>PolypShift</h2>
+        <p>Outline colon polyps in an example or your own colonoscopy image, with flip test-time augmentation and an adjustable threshold.</p>
+        <span class="meta">ResNet34 U-Net · Kvasir-SEG</span>
+        <span class="go">Open demo →</span>
+      </a>
+      <a class="demo-card" href="secondsite/">
+        <span class="kind">Runs in your browser · 56 MB</span>
+        <h2>SecondSite</h2>
+        <p>A 5-model X-ray ensemble with its frozen safety checks: uncertainty, a new-source detector and a Grad-CAM attention check.</p>
+        <span class="meta">5 × ResNet18 · PneumoniaMNIST → NIH</span>
+        <span class="go">Open demo →</span>
+      </a>
+      <a class="demo-card" href="ecg/">
+        <span class="kind">Runs in your browser · 5 MB</span>
+        <h2>Twelve to One</h2>
+        <p>Read a PTB-XL ECG with 12 leads, a 2-lead patch or a smartwatch's Lead I, and see which diagnoses survive. 1D Grad-CAM included.</p>
+        <span class="meta">ResNet1d × 3 · PTB-XL</span>
+        <span class="go">Open demo →</span>
+      </a>
+      <a class="demo-card" href="sepsis/">
+        <span class="kind replay">Replay of saved outputs</span>
+        <h2>Worried Doctors</h2>
+        <p>Step hour by hour through 40 held-out ICU stays: sepsis risk, the alarm, and how much of the explanation is what was ordered rather than what was measured.</p>
+        <span class="meta">LightGBM + SHAP · PhysioNet 2019</span>
+        <span class="go">Open demo →</span>
+      </a>
+    </div>
+  </main>
+  <script>
+    Demo.chrome({ base: "../", privacy: "Nothing you choose or upload is sent anywhere: models and examples are static files and run on this device.",
+                  footer: "Model sizes are one-time downloads, cached by your browser." });
+    document.querySelector('.crumbs a').setAttribute('href', '../#projects');
+    document.querySelector('.crumbs a').textContent = 'Projects';
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twelve to One · live ECG demo</title>
+  <meta name="description" content="Live in-browser demo: a 1D CNN reads a PTB-XL ECG with 12 leads, 2 leads or a smartwatch's Lead I. Runs on your device with ONNX Runtime Web.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js" integrity="sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqPqXI/lot8" crossorigin="anonymous"></script>
+  <script src="../common.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <div data-banner></div>
+    <div class="demo-head">
+      <span class="eyebrow">L4 · Live demo · ECG</span>
+      <h1>Twelve to One: what survives on a smartwatch?</h1>
+      <p class="lede">Three networks trained on PTB-XL, each on exactly the leads it is given: a hospital 12-lead ECG, a 2-electrode patch (I + II), or a smartwatch (Lead I). Pick a test record and switch the lead setting to watch the five diagnostic scores move.</p>
+    </div>
+
+    <div class="demo-grid">
+      <section class="panel" aria-label="Controls and results">
+        <h2>Input</h2>
+        <div class="field">
+          <label for="example">Example record (PTB-XL test fold)</label>
+          <select id="example"></select>
+        </div>
+        <div class="field">
+          <span class="lbl" id="mode-lbl">Lead setting</span>
+          <div class="seg" role="radiogroup" aria-labelledby="mode-lbl">
+            <label><input type="radio" name="mode" value="12" checked> 12 leads (hospital)</label>
+            <label><input type="radio" name="mode" value="2"> 2 leads: I + II (patch)</label>
+            <label><input type="radio" name="mode" value="1-leadI"> 1 lead: Lead I (smartwatch)</label>
+          </div>
+        </div>
+        <div id="load"><div class="status">Loading…</div><div class="bar-track"><div class="bar-fill"></div></div></div>
+
+        <h2>Model output</h2>
+        <div class="probs" id="probs" aria-live="polite"></div>
+        <div class="verdict" id="verdict"></div>
+        <p class="note">Bars: temperature-scaled probabilities, averaged over seven overlapping 2.5 s windows (the evaluation protocol). Black tick: the threshold chosen on validation data for that class. <span id="auc"></span></p>
+      </section>
+
+      <section class="panel" aria-label="ECG plot">
+        <h2>ECG, 10 s at 100 Hz</h2>
+        <div class="canvas-wrap"><canvas id="ecg" width="1200" height="760" role="img" aria-label="ECG trace with Grad-CAM shading"></canvas></div>
+        <p class="cap" id="cap"></p>
+        <p class="note">Red shading: 1D Grad-CAM for the most probable class, computed in your browser from the network's last feature maps and its classifier weights over the whole 10 s record. It shows <em>where in time</em> the evidence sits, not which lead, and it is a rough guide rather than an explanation. (The repo's Python demo uses integrated gradients instead, which needs autograd.)</p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

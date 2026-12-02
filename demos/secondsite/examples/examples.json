@@ -1,0 +1,86 @@
+[
+ {
+  "id": "internal_pneu_13",
+  "site": "Training hospital",
+  "label": "pneumonia",
+  "index": 13,
+  "mask": true
+ },
+ {
+  "id": "internal_pneu_120",
+  "site": "Training hospital",
+  "label": "pneumonia",
+  "index": 120,
+  "mask": true
+ },
+ {
+  "id": "internal_pneu_534",
+  "site": "Training hospital",
+  "label": "pneumonia",
+  "index": 534,
+  "mask": true
+ },
+ {
+  "id": "internal_neg_52",
+  "site": "Training hospital",
+  "label": "no pneumonia",
+  "index": 52,
+  "mask": true
+ },
+ {
+  "id": "internal_neg_220",
+  "site": "Training hospital",
+  "label": "no pneumonia",
+  "index": 220,
+  "mask": true
+ },
+ {
+  "id": "internal_neg_278",
+  "site": "Training hospital",
+  "label": "no pneumonia",
+  "index": 278,
+  "mask": true
+ },
+ {
+  "id": "external_pneu_329",
+  "site": "Other source (NIH)",
+  "label": "pneumonia",
+  "index": 329,
+  "mask": true
+ },
+ {
+  "id": "external_pneu_372",
+  "site": "Other source (NIH)",
+  "label": "pneumonia",
+  "index": 372,
+  "mask": true
+ },
+ {
+  "id": "external_pneu_387",
+  "site": "Other source (NIH)",
+  "label": "pneumonia",
+  "index": 387,
+  "mask": true
+ },
+ {
+  "id": "external_neg_89",
+  "site": "Other source (NIH)",
+  "label": "no pneumonia",
+  "index": 89,
+  "mask": true
+ },
+ {
+  "id": "external_neg_320",
+  "site": "Other source (NIH)",
+  "label": "no pneumonia",
+  "index": 320,
+  "mask": true
+ },
+ {
+  "id": "external_neg_416",
+  "site": "Other source (NIH)",
+  "label": "no pneumonia",
+  "index": 416,
+  "mask": true
+ }
+]

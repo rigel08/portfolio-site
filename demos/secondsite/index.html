@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecondSite · live X-ray safety audit demo</title>
+  <meta name="description" content="Live in-browser demo: a 5-model pneumonia ensemble with uncertainty, new-source and attention checks. Runs on your device with ONNX Runtime Web.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js" integrity="sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqPqXI/lot8" crossorigin="anonymous"></script>
+  <script src="../common.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <div data-banner></div>
+    <div class="demo-head">
+      <span class="eyebrow">L3 · Live demo · Chest X-ray safety audit</span>
+      <h1>SecondSite: can this X-ray model be trusted here?</h1>
+      <p class="lede">A 5-model ResNet18 ensemble trained on children's X-rays from one hospital. ROC-AUC 0.99 at home, about 0.70 on adult NIH X-rays. Next to each prediction it runs the project's frozen safety checks: ensemble uncertainty, a new-source detector and a Grad-CAM attention check. Compare an example from each source.</p>
+    </div>
+
+    <div class="demo-grid">
+      <section class="panel" aria-label="Controls and results">
+        <h2>Input</h2>
+        <div class="field">
+          <label for="example">Example (seeded random draw from the test sets)</label>
+          <select id="example"></select>
+        </div>
+        <div class="field">
+          <label for="file">…or upload a PNG / JPEG chest X-ray</label>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <div id="load"><div class="status">Loading…</div><div class="bar-track"><div class="bar-fill"></div></div></div>
+
+        <h2>Model output</h2>
+        <div class="verdict" id="verdict">Waiting for the model…</div>
+        <table class="kv" id="table" aria-live="polite"></table>
+        <h2>Audit flags</h2>
+        <ul class="flags" id="flags"></ul>
+        <p class="note"><b>A clear result is not reassurance.</b> In testing, images with the attention flag were not wrong noticeably more often than images without it, and 37% of the other source's images raised no new-source warning.</p>
+      </section>
+
+      <section class="panel" aria-label="Images">
+        <h2>What the model sees</h2>
+        <div class="pair">
+          <figure><div class="canvas-wrap"><canvas id="seen" width="384" height="384" role="img" aria-label="Model input"></canvas></div><figcaption>Input: 128 × 128 greyscale, centre square crop</figcaption></figure>
+          <figure><div class="canvas-wrap"><canvas id="cam" width="384" height="384" role="img" aria-label="Grad-CAM heatmap with lung outline"></canvas></div><figcaption>Grad-CAM averaged over the 5 models (coarse, 4 × 4 cells). Green: widened lung mask (examples only)</figcaption></figure>
+        </div>
+        <p class="note">All five ensemble members run in your browser in one ONNX graph. Their weights are stored as 8-bit integers per channel (56 MB instead of 224 MB) and expanded to 32-bit floats on your device; <a href="https://github.com/rigel08/portfolio-site/blob/main/demos/VERIFY.md">VERIFY.md</a> shows the decisions match the full-precision models. Lung masks come from a separate segmenter that is not part of this demo, so the attention check runs on the examples only.</p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

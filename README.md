@@ -9,6 +9,7 @@ styles.css      light and dark themes, layout, responsive rules
 main.js         theme toggle, fade-in on scroll, active nav link
 assets/         headline figures copied from each project's results/, plus the favicon
 NUMBERS.md      every number on the page and the results file it comes from
+demos/          live in-browser demos (ONNX Runtime Web), one folder per project; see demos/VERIFY.md
 ```
 
 ## View it locally
@@ -63,3 +64,10 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as they are.
   visitor's choice in `localStorage`.
 - Figures open full size in a new tab.
 - None of the projects is a medical device or meant for clinical use; the footer says so.
+
+## Live demos
+
+`demos/` holds a page per project. Four run the trained model in the visitor's browser with ONNX Runtime
+Web 1.31.1 (pinned on jsDelivr), so nothing is uploaded; Worried Doctors replays saved model outputs and
+says so. Models are compressed to fit GitHub Pages (fp16 or int8 weights, fp32 compute). How the browser
+outputs were checked against Python: [demos/VERIFY.md](demos/VERIFY.md).
