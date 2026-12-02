@@ -97,6 +97,7 @@
         var img = await Demo.loadImage(src);
         var small = resized(img, SIZE, SIZE);
         st.set(sessP ? "Running the model…" : "Downloading the model…", null);
+        await session(); st.set("Running the model…", null);
         var t0 = performance.now();
         var prob = await probMap(small.data, tta.checked);
         current = { img: img, prob: prob, label: "<br><span class='cap'>" + label + "</span>" };

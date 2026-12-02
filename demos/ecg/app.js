@@ -12,12 +12,13 @@
   var st = Demo.status(document.getElementById("load"));
   var sel = document.getElementById("example");
 
+  var LABEL = { "12": "12-lead", "2": "2-lead", "1-leadI": "Lead I" };
   function mode() { return document.querySelector('input[name="mode"]:checked').value; }
 
   async function session(key) {
     if (!sessions[key]) {
       sessions[key] = Demo.loadSession("models/ecg_" + key + ".onnx", function (f) {
-        st.set("Downloading the " + key + "-lead model… " + Math.round(f * 100) + "%", f);
+        st.set("Downloading the " + LABEL[key] + " model… " + Math.round(f * 100) + "%", f);
       });
     }
     return sessions[key];
@@ -157,7 +158,7 @@
     busy = busy.then(async function () {
       var key = mode();
       try {
-        st.set("Running the " + key + "-lead model…", null);
+        await session(key); st.set("Running the " + LABEL[key] + " model…", null);
         var t0 = performance.now();
         var r = await predict(key, +sel.value);
         last = r; renderProbs(r); drawECG(r);

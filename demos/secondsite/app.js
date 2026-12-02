@@ -145,7 +145,8 @@
     busy = busy.then(async function () {
       try {
         st.set(sessP ? "Running 5 models…" : "Downloading the models…", null);
-        var t0 = performance.now(), d = await getData(), r = await assess(d.g, d.wide);
+        await session(); st.set("Running 5 models…", null);
+        var d = await getData(), t0 = performance.now(), r = await assess(d.g, d.wide);
         draw(d.g, r.cam, d.wide); show(r, truth);
         st.set("5 models ran on this device in " + Math.round(performance.now() - t0) + " ms.", null);
       } catch (e) { console.error(e); st.set(e.message, null, true); }

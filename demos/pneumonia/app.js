@@ -78,6 +78,7 @@
       if (!grey) return;
       try {
         st.set(sessP ? "Running the model…" : "Downloading the model…", null);
+        await session(); st.set("Running the model…", null);
         var t0 = performance.now(), k = kind();
         var r = await infer(grey, k), base = k === "none" ? r : await infer(grey, "none");
         draw(grey, r);
