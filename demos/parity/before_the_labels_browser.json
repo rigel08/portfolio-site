@@ -1,0 +1,10 @@
+{
+ "demo": "before-the-labels",
+ "date": "2026-12-04",
+ "browser": "Chromium 156 (Claude desktop browser pane), ONNX Runtime Web 1.31.1, wasm, 1 thread",
+ "method": "window.__demo.parity(): live browser embedding of every library ECG vs the PyTorch embedding shipped in data/emb_*.bin (computed by demos/tools/btl_export.py from the same int16 signals)",
+ "12": {"n": 336, "min_cosine": 0.9999999999999907, "worst_ecg_id": 9823, "max_abs_diff": 5.7220458984375e-06, "same_class_in_top5_mean": 1.8392857142857142},
+ "I": {"n": 336, "min_cosine": 0.999999999999991, "worst_ecg_id": 17419, "max_abs_diff": 4.76837158203125e-06, "same_class_in_top5_mean": 1.744047619047619},
+ "python_onnxruntime_vs_pytorch": {"n": 10, "modes": ["12", "I"], "min_cosine": 0.9999999397774895, "script": "demos/tools/btl_ort_check.py"},
+ "python_same_class_in_top5": {"12": 1.84, "I": 1.74, "chance": 1.0, "source": "before-the-labels/data/library.json stats"}
+}

@@ -1,7 +1,7 @@
 # Do the browser demos give the same answers as Python?
 
 Each in-browser demo was checked against the project's own Python code on at least three examples.
-Checks ran on 2026-12-03 in Chromium (the Claude desktop browser pane), ONNX Runtime Web 1.31.1, WebAssembly
+Checks ran on 2026-12-03 (Before the Labels: 2026-12-04) in Chromium (the Claude desktop browser pane), ONNX Runtime Web 1.31.1, WebAssembly
 backend, one thread, with the pages served from a local static server. Each page has a
 `window.__demo.parity()` hook that runs the comparison below. Python references are in `demos/parity/`;
 export and check scripts are in `demos/tools/`.
@@ -16,6 +16,7 @@ runtime part is measured separately, as browser against Python ONNX Runtime on t
 | PolypShift | ResNet34 U-Net, fp16 weights / fp32 compute, 49 MB | 3 images, 4-flip TTA | max \|Δp\| per pixel **3.4e-4, 3.2e-4, 5.4e-4** against the original fp32 ONNX; mask Dice at 0.4: 1.0000, 1.0000, 0.99997 | Pass |
 | ShortcutCheck | ResNet18, fp16 weights / fp32 compute, 22 MB | 4 X-rays × (original, border greyed, centre greyed) | max \|Δp\| **2.5e-4** over 12 scores; Grad-CAM max \|Δ\| 0.004; all 12 decisions the same | Pass |
 | SecondSite | 5 × ResNet18 in one graph, int8 weights / fp32 compute, 56 MB | 12 (the Python demo's seeded draw) | flag 12/12 and referral 12/12 the same; max \|Δp\| 0.022, entropy 0.026, new-source score 6.2% (relative), outside-lung share 0.008 | Pass (compressed) |
+| Before the Labels (ECG encoder) | SimCLR encoder, fp32, 1.6 MB | all 336 library ECGs × (12 leads, Lead I) = 672 | embedding cosine ≥ **0.99999999999999**, max \|Δ\| 5.7e-6 over 256 numbers; same top-5 statistic as Python (1.84 / 1.74) | Pass |
 | Worried Doctors | none: replay of saved LightGBM outputs | all 40 stays, 1954 hours | replayed risk vs `samples.parquet`: max \|Δ\| 5.0e-6 (rounding); alarms at the frozen threshold identical in all 1954 hours | Pass (replay) |
 
 ## Details
@@ -78,6 +79,20 @@ fp32 would be 224 MB and fp16 112 MB, so the weights are stored as per-output-ch
 The attention check needs a lung mask from a separate segmenter. The demo ships the precomputed, widened
 masks for the 12 examples and reports "not run" for uploads.
 
+### Before the Labels (ECG encoder)
+`encoder.onnx` and `config.json` are the files published at
+[rigel08/before-the-labels-ecg-encoder](https://huggingface.co/rigel08/before-the-labels-ecg-encoder). `tools/btl_export.py`
+picks the library (PTB-XL test fold 10, records with exactly one superclass, up to 70 per class with seed 0: 70 NORM,
+70 MI, 70 STTC, 70 CD and all 56 HYP), stores the signals as int16 microvolts, and computes every library embedding
+in PyTorch (`checkpoints/ssl_encoder.pt`, CPU) from those int16 signals. The browser follows the model card's
+protocol: per-lead normalisation, Lead I mode sets the other 11 leads to 0 after normalising, 7 overlapping
+2.5 s windows, embeddings averaged. The parity hook embeds all 336 ECGs live in both lead settings and compares them
+with the shipped PyTorch embeddings (`parity/before_the_labels_browser.json`): lowest cosine 0.99999999999999,
+largest single difference 5.7e-6. Python ONNX Runtime vs PyTorch on 10 ECGs (`tools/btl_ort_check.py`): lowest
+cosine 0.99999994. One query (ecg 19305, Lead I) was also re-ranked in numpy from the shipped files and gave the
+same 5 neighbours and similarities as the page. The map is a t-SNE of all 2,158 fold-10 embeddings, computed
+offline (perplexity 40, seed 0); it is a picture, not a measurement.
+
 ### Worried Doctors (replay)
 No model runs in the browser. LightGBM needs about a hundred engineered features per hour, and the repo
 does not ship them for the demo stays, so porting the feature pipeline to JavaScript was out of scope. The page replays
@@ -89,6 +104,8 @@ replay in its header and on the demos index.
 ```bash
 # ECG export + references (any venv with torch + onnx)
 python demos/tools/ecg_export.py && python demos/tools/ecg_ref.py
+# Before the Labels library, embeddings, map (ecg-foundation-model venv: torch + sklearn)
+python demos/tools/btl_export.py && python demos/tools/btl_ort_check.py
 # weight compression
 python demos/tools/compress_onnx.py model.onnx out.onnx fp16   # or int8
 ```

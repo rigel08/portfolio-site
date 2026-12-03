@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before the Labels · live ECG similarity search</title>
+  <meta name="description" content="Live in-browser demo: a self-supervised ECG encoder (SimCLR, 70,244 unlabelled ECGs) maps PTB-XL test ECGs and finds the most similar ones, with 12 leads or a smartwatch's Lead I. Runs on your device with ONNX Runtime Web.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js" integrity="sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqPqXI/lot8" crossorigin="anonymous"></script>
+  <script src="../common.js"></script>
+  <style>
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i, .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 650; padding: 2px 8px; border-radius: 999px; background: var(--bg-tint); color: var(--ink); }
+    #map { cursor: crosshair; }
+    .nn { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .nn li button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 13.5px; }
+    .nn li button:hover, .nn li button:focus-visible { border-color: var(--accent); }
+    .nn li.same button { background: var(--accent-soft); }
+    .nn .rk { color: var(--ink-3); font-weight: 650; }
+    .nn .sim { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+    .nn canvas { grid-column: 1 / -1; width: 100%; height: 34px; display: block; }
+    .query { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14.5px; margin-bottom: 4px; }
+    .stack { display: grid; gap: 24px; min-width: 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div data-banner></div>
+    <div class="demo-head">
+      <span class="eyebrow">L6 · Live demo · ECG foundation model</span>
+      <h1>Before the Labels: find similar ECGs</h1>
+      <p class="lede">An ECG encoder pretrained with self-supervised learning (SimCLR) on 70,244 ECGs from Germany and China, with no diagnosis labels at all. Pick an ECG: your browser turns it into a 256-number embedding and finds the 5 most similar ECGs in a library of 336 held-out PTB-XL test records. Then switch to a smartwatch's single lead and search again.</p>
+    </div>
+
+    <div class="demo-grid">
+      <section class="panel" aria-label="Query and results">
+        <h2>Query ECG</h2>
+        <div class="field">
+          <label for="example">Library ECG (PTB-XL test fold 10)</label>
+          <select id="example"></select>
+        </div>
+        <div class="btn-row" style="margin:-4px 0 14px"><button class="btn small" id="rand" type="button">Random ECG</button></div>
+        <div class="field">
+          <span class="lbl" id="mode-lbl">Leads used for the search</span>
+          <div class="seg" role="radiogroup" aria-labelledby="mode-lbl">
+            <label><input type="radio" name="mode" value="12" checked> 12 leads (hospital)</label>
+            <label><input type="radio" name="mode" value="I"> Lead I only (smartwatch)</label>
+          </div>
+        </div>
+        <div id="load"><div class="status">Loading…</div><div class="bar-track"><div class="bar-fill"></div></div></div>
+
+        <h2>5 most similar ECGs</h2>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+        <ol class="nn" id="nn" style="margin-top:12px"></ol>
+        <p class="note">Similarity: cosine between embeddings, searched over the other 335 library ECGs. Labels are the PTB-XL cardiologists' superclasses and are only used to colour the results, never by the encoder. Click a result to search from it. <span id="stat"></span></p>
+      </section>
+
+      <div class="stack">
+        <section class="panel" aria-label="Embedding map">
+          <h2>What the encoder learned, without labels</h2>
+          <div class="legend" id="legend"></div>
+          <div class="canvas-wrap"><canvas id="map" width="1200" height="760" role="img" aria-label="t-SNE map of the 2,158 test ECG embeddings, coloured by diagnosis"></canvas></div>
+          <p class="cap">Each dot is one of the 2,158 ECGs in PTB-XL's test fold, placed by its 12-lead embedding (t-SNE, computed offline). The colours are the cardiologists' labels, added only for this picture: the encoder never saw a label, but ECGs with the same diagnosis still partly group together. Larger dots are the 336 library ECGs; click one to search from it. The ring is your query, the lines join it to its 5 nearest matches.</p>
+        </section>
+        <section class="panel" aria-label="ECG plot">
+          <h2 id="ecg-title">Query ECG, 10 s at 100 Hz</h2>
+          <div class="canvas-wrap"><canvas id="ecg" width="1200" height="760" role="img" aria-label="ECG trace of the query"></canvas></div>
+          <p class="cap" id="cap"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

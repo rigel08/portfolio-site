@@ -88,3 +88,6 @@ All from `ecg-foundation-model/README.md` and `results/label_efficiency.json` (m
 - Georgia, 1% labels: 0.788 vs 0.764.
 - Lead I, 1% labels (171 ECGs): frozen encoder + logistic regression 0.798; scratch 0.767.
 - Corpus: 70,244 ECGs (README title).
+- Live demo (`demos/before-the-labels/`): library of 336 PTB-XL fold-10 ECGs (70 NORM, 70 MI, 70 STTC, 70 CD, 56 HYP), map of all 2,158 fold-10 ECGs.
+  Average number of the 5 nearest library ECGs sharing the query's superclass: 1.84 (12 leads), 1.74 (Lead I only), 1.00 by chance.
+  Source: `demos/before-the-labels/data/library.json` (`stats`), computed by `demos/tools/btl_export.py`, reproduced in the browser (`demos/parity/before_the_labels_browser.json`).

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live demos · Srihith Rao Eravelli · Healthcare AI</title>
-  <meta name="description" content="Five healthcare-AI research demos that run in your browser: ECG, colonoscopy, chest X-ray and ICU sepsis. Nothing is uploaded.">
+  <meta name="description" content="Six healthcare-AI research demos that run in your browser: ECG, colonoscopy, chest X-ray and ICU sepsis. Nothing is uploaded.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -17,7 +17,7 @@
     <div class="demo-head">
       <span class="eyebrow">Live demos</span>
       <h1>Try the models, on your own device</h1>
-      <p class="lede">Four of these run the actual trained networks inside your browser with ONNX Runtime Web, so an X-ray, colonoscopy image or ECG you try never leaves your computer. The fifth replays saved outputs, and says so. Each demo's browser outputs were checked against Python; see <a href="https://github.com/rigel08/portfolio-site/blob/main/demos/VERIFY.md">VERIFY.md</a>.</p>
+      <p class="lede">Five of these run the actual trained networks inside your browser with ONNX Runtime Web, so an X-ray, colonoscopy image or ECG you try never leaves your computer. The sixth replays saved outputs, and says so. Each demo's browser outputs were checked against Python; see <a href="https://github.com/rigel08/portfolio-site/blob/main/demos/VERIFY.md">VERIFY.md</a>.</p>
     </div>
 
     <div class="demo-cards">
@@ -47,6 +47,13 @@
         <h2>Twelve to One</h2>
         <p>Read a PTB-XL ECG with 12 leads, a 2-lead patch or a smartwatch's Lead I, and see which diagnoses survive. 1D Grad-CAM included.</p>
         <span class="meta">ResNet1d × 3 · PTB-XL</span>
+        <span class="go">Open demo →</span>
+      </a>
+      <a class="demo-card" href="before-the-labels/">
+        <span class="kind">Runs in your browser · 10 MB</span>
+        <h2>Before the Labels</h2>
+        <p>A self-supervised ECG encoder that never saw a diagnosis: see the map it learned, then find the 5 most similar ECGs to any test record, with 12 leads or a smartwatch's Lead I.</p>
+        <span class="meta">SimCLR encoder · 70,244 unlabelled ECGs · PTB-XL</span>
         <span class="go">Open demo →</span>
       </a>
       <a class="demo-card" href="sepsis/">
