@@ -232,7 +232,7 @@
               <span class="metric-value">0.819 → 0.846</span>
               <span class="metric-label">macro AUROC with only 1% of labels (171 ECGs), scratch vs. pretrained (PTB-XL, n = 2158)<br>gain +0.027, 95% CI +0.022 to +0.033, mean of 3 seeds</span>
             </div>
-            <p class="found"><strong>What I found</strong>SimCLR pretraining on ECGs from China, Germany and the USA helps at every label budget, most when labels are scarce, and slightly more at an unseen hospital (Georgia: 0.788 vs 0.764 at 1%). For a smartwatch's Lead I, a frozen pretrained encoder plus logistic regression beats a full network trained from scratch on the same 171 ECGs (0.798 vs 0.767). With all labels the gain shrinks to +0.004, and I report that too.</p>
+            <p class="found"><strong>What I found</strong>SimCLR pretraining on ECGs from Germany and China helps at every label budget, most when labels are scarce, and slightly more at an unseen hospital (Georgia: 0.788 vs 0.764 at 1%). For a smartwatch's Lead I, a frozen pretrained encoder plus logistic regression beats a full network trained from scratch on the same 171 ECGs (0.798 vs 0.767). With all labels the gain shrinks to +0.004, and I report that too.</p>
             <ul class="tags" aria-label="Tech">
               <li>PyTorch</li><li>SimCLR</li><li>Self-supervised learning</li><li>Label efficiency</li><li>Linear probe</li><li>Bootstrap CIs</li>
             </ul>
