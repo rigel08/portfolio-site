@@ -1,6 +1,6 @@
 # Where every number on the site comes from
 
-Each number shown in `index.html` traces to a results file or README in one of the five project
+Each number shown in `index.html` traces to a results file or README in one of the six project
 folders under `~/Projects/`. Paths below are relative to that folder. Rounding follows the source.
 Check this file again whenever a project's results change.
 
@@ -80,3 +80,11 @@ the three drops (0.894 → 0.649, 0.991 → 0.682, 0.838 → 0.772), and the L5 
 "Five seeds for the X-ray models": `pneumonia-xray-classifier/results/summary.md` and
 `xray-safety-audit/README.md` ("Five seeds fixed in advance"). Libraries in Skills come from each
 project's `requirements.txt` (plus `xray-safety-audit/Dockerfile`).
+
+## L6: Before the Labels (`ecg-foundation-model`)
+All from `ecg-foundation-model/README.md` and `results/label_efficiency.json` (mean of 3 seeds, 95% bootstrap CIs, PTB-XL fold 10, n = 2158):
+- 12-lead, 1% labels: scratch 0.819, pretrained + fine-tune 0.846; paired gain +0.027 [+0.022, +0.033].
+- 12-lead, 100% labels: scratch 0.929, fine-tune 0.933 (gain +0.004 [+0.002, +0.006]).
+- Georgia, 1% labels: 0.788 vs 0.764.
+- Lead I, 1% labels (171 ECGs): frozen encoder + logistic regression 0.798; scratch 0.767.
+- Corpus: 70,244 ECGs (README title).

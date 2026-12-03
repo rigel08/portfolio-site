@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Srihith Rao Eravelli · Healthcare AI</title>
-  <meta name="description" content="Healthcare-AI portfolio: five projects that test whether medical AI is looking at the patient, or at the care around the patient.">
+  <meta name="description" content="Healthcare-AI portfolio: six projects that test whether medical AI is looking at the patient, or at the care around the patient.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="Srihith Rao Eravelli · Healthcare AI">
   <meta property="og:description" content="I test whether medical AI is looking at the patient, or at the care around the patient.">
@@ -48,7 +48,7 @@
       <p class="eyebrow">Healthcare AI · B.Tech CSE · open to internships</p>
       <h1 class="hero-title">Srihith Rao Eravelli</h1>
       <p class="hero-theme">I test whether medical AI is looking at the <em>patient</em>, or at the <em>care around the patient</em>.</p>
-      <p class="hero-sub">Five projects across chest X-ray, colonoscopy, ECG and ICU data. Each one gets a strong headline score, and then I check what the model is really relying on and whether it holds up at another hospital.</p>
+      <p class="hero-sub">Six projects across chest X-ray, colonoscopy, ECG and ICU data. Each one gets a strong headline score, and then I check what the model is really relying on and whether it holds up at another hospital.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">See the projects</a>
         <a class="btn" href="demos/">▶ Try the live demos</a>
@@ -78,7 +78,7 @@
     <section id="projects" class="section wrap">
       <header class="section-head">
         <p class="kicker">01 · Projects</p>
-        <h2>Five projects, one question</h2>
+        <h2>Six projects, one question</h2>
         <p class="section-lede">Every number below comes from a saved results file in the project's repo. Intervals are 95% bootstrap CIs unless marked otherwise.</p>
       </header>
 
@@ -216,6 +216,32 @@
           </div>
           <a class="figure" href="assets/worried-doctors.png" target="_blank" rel="noopener" aria-label="Open the Worried Doctors figure full size">
             <img src="assets/worried-doctors.png" width="1940" height="651" loading="lazy" alt="Four model variants compared at both hospitals: is the model predicting sepsis, or predicting worried doctors?">
+          </a>
+        </article>
+
+        <!-- L6 -->
+        <article class="project reveal" id="before-the-labels">
+          <div class="project-text">
+            <div class="project-top">
+              <span class="project-idx">L6</span>
+              <span class="project-domain">ECG · self-supervised learning</span>
+            </div>
+            <h3>Before the Labels</h3>
+            <p class="hook">Cardiologist labels are expensive. If an ECG model first learns from 70,244 unlabelled ECGs, how many labels does it save?</p>
+            <div class="metric">
+              <span class="metric-value">0.819 → 0.846</span>
+              <span class="metric-label">macro AUROC with only 1% of labels (171 ECGs), scratch vs. pretrained (PTB-XL, n = 2158)<br>gain +0.027, 95% CI +0.022 to +0.033, mean of 3 seeds</span>
+            </div>
+            <p class="found"><strong>What I found</strong>SimCLR pretraining on ECGs from China, Germany and the USA helps at every label budget, most when labels are scarce, and slightly more at an unseen hospital (Georgia: 0.788 vs 0.764 at 1%). For a smartwatch's Lead I, a frozen pretrained encoder plus logistic regression beats a full network trained from scratch on the same 171 ECGs (0.798 vs 0.767). With all labels the gain shrinks to +0.004, and I report that too.</p>
+            <ul class="tags" aria-label="Tech">
+              <li>PyTorch</li><li>SimCLR</li><li>Self-supervised learning</li><li>Label efficiency</li><li>Linear probe</li><li>Bootstrap CIs</li>
+            </ul>
+            <div class="repo-links">
+              <a class="repo" href="https://github.com/rigel08/ecg-foundation-model" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <a class="figure" href="assets/ecg-foundation.png" target="_blank" rel="noopener" aria-label="Open the Before the Labels figure full size">
+            <img src="assets/ecg-foundation.png" width="1540" height="616" loading="lazy" alt="Macro AUROC against number of labelled ECGs: the pretrained model beats training from scratch at every label budget, most at 1%.">
           </a>
         </article>
       </div>

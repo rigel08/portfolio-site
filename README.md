@@ -1,6 +1,6 @@
 # Portfolio site
 
-A one-page static portfolio for five healthcare-AI projects. Plain HTML, CSS and a little vanilla
+A one-page static portfolio for six healthcare-AI projects. Plain HTML, CSS and a little vanilla
 JavaScript: no build step, no frameworks, no external fonts or trackers.
 
 ```
@@ -30,7 +30,7 @@ Search `index.html` for `[` to find them:
 - `[University]` and the one or two sentences about you in the About section
 - LinkedIn, résumé PDF and contact links (they point to `#` for now)
 
-All five repo links point to public repositories. The sepsis card's "Paper (PDF)" link points to
+All six repo links point to public repositories. The sepsis card's "Paper (PDF)" link points to
 `paper/worried_doctors.pdf` on the `main` branch of `rigel08/sepsis-early-warning`, so it works
 once that file is pushed.
 
